@@ -3,7 +3,7 @@
 // Chinese → Think → Reveal English → Next (no batches)
 // ============================================
 
-import { loadVocab } from '../storage.js';
+import { loadVocab, getAvailableDomains } from '../storage.js';
 import { updateFlashcard, markWordLearned, saveSession, loadProgress, addMistake, removeMistake, getMistakes } from '../storage.js';
 
 let allCards = [];
@@ -13,8 +13,10 @@ let sessionResults = []; // { id, en, meaning, correct }
 let showingResults = false;
 let filterLevel = 'all';
 let filterType = 'all';
+let filterDomain = 'all';
 let mistakesOnly = false;
 let loading = true;
+let domainList = ['通用', '英语口语', 'IT英语'];
 
 function shuffle(arr) {
   const a = [...arr];
@@ -26,7 +28,7 @@ function shuffle(arr) {
 }
 
 async function initSession() {
-  allCards = await loadVocab();
+  [allCards, domainList] = await Promise.all([loadVocab(), getAvailableDomains()]);
   await rebuildQueue();
   loading = false;
 }
@@ -40,6 +42,7 @@ async function rebuildQueue() {
   }
   if (filterLevel !== 'all') pool = pool.filter(c => c.level === filterLevel);
   if (filterType !== 'all') pool = pool.filter(c => c.type === filterType);
+  if (filterDomain !== 'all') pool = pool.filter(c => c.domain === filterDomain);
   queue = shuffle(pool);
 }
 
@@ -79,6 +82,14 @@ function renderCard() {
   const levelClass = levelId === 'beginner' ? 'beginner' : levelId === 'intermediate' ? 'intermediate' : 'advanced';
   const typeLabel = card.type === 'phrase' ? '💬 短语' : '📝 单词';
 
+  // Domain badge
+  const domainLabel = card.domain || '通用';
+
+  // Domain filter buttons
+  const domainFilterBtns = domainList.map(d =>
+    `<button class="filter-tab ${filterDomain === d ? 'active' : ''}" data-fd="${d}">${d}</button>`
+  ).join('');
+
   // Filters
   const filterHtml = `
     <div style="display:flex;gap:var(--space-md);flex-wrap:wrap;margin-bottom:var(--space-md);">
@@ -92,6 +103,10 @@ function renderCard() {
         <button class="filter-tab ${filterType === 'all' ? 'active' : ''}" data-ft="all">全部</button>
         <button class="filter-tab ${filterType === 'word' ? 'active' : ''}" data-ft="word">单词</button>
         <button class="filter-tab ${filterType === 'phrase' ? 'active' : ''}" data-ft="phrase">短语</button>
+      </div>
+      <div class="filter-tabs" style="font-size:0.8rem;">
+        <button class="filter-tab ${filterDomain === 'all' ? 'active' : ''}" data-fd="all">全部</button>
+        ${domainFilterBtns}
       </div>
     </div>`;
 
@@ -116,9 +131,10 @@ function renderCard() {
         <div class="flashcard-wrapper" id="flashcard-wrapper">
           <div class="flashcard-inner ${isRevealed ? 'flipped' : ''}" id="flashcard-inner">
             <div class="flashcard-face">
-              <div style="display:flex;gap:var(--space-sm);margin-bottom:var(--space-lg);">
+              <div style="display:flex;gap:var(--space-sm);margin-bottom:var(--space-lg);flex-wrap:wrap;">
                 <span class="badge badge-${levelClass}">${levelLabel}</span>
                 <span class="badge" style="background:rgba(99,102,241,0.12);color:var(--text-accent);border:1px solid rgba(99,102,241,0.2);">${typeLabel}</span>
+                <span class="badge" style="background:rgba(6,182,212,0.12);color:var(--color-cyan);border:1px solid rgba(6,182,212,0.2);">${domainLabel}</span>
               </div>
               <div class="flashcard-meaning" style="font-size:1.8rem;">${card.meaning}</div>
               <div class="flashcard-hint" style="margin-top:var(--space-lg);">🧠 想好英文了吗？点击卡片翻转</div>
@@ -208,6 +224,7 @@ export async function initFlashcards(onlyMistakes = false) {
   showingResults = false;
   sessionResults = [];
   isRevealed = false;
+  filterDomain = 'all';
   mistakesOnly = onlyMistakes;
 
   const content = document.getElementById('content');
@@ -242,6 +259,14 @@ function bindEvents() {
     const ft = e.target.closest('[data-ft]');
     if (ft) {
       filterType = ft.dataset.ft;
+      await rebuildQueue();
+      rerender();
+      return;
+    }
+    // Filter domain
+    const fd = e.target.closest('[data-fd]');
+    if (fd) {
+      filterDomain = fd.dataset.fd;
       await rebuildQueue();
       rerender();
       return;

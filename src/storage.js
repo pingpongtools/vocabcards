@@ -6,6 +6,9 @@
 let _vocab = null;
 let _progress = null;
 
+// Preset domain list (always available)
+const DEFAULT_DOMAINS = ['通用', '英语口语', 'IT英语'];
+
 const defaultProgress = {
     streak: 0,
     lastLoginDate: null,
@@ -29,6 +32,7 @@ export async function loadVocab() {
     for (const item of _vocab) {
         if (!item.createdAt) { item.createdAt = now; migrated = true; }
         if (!item.updatedAt) { item.updatedAt = item.createdAt; migrated = true; }
+        if (!item.domain) { item.domain = '通用'; migrated = true; }
     }
     if (migrated) await saveVocab(_vocab);
     return _vocab;
@@ -165,4 +169,22 @@ export async function getMistakes() {
 export function invalidateCache() {
     _vocab = null;
     _progress = null;
+}
+
+// ---- Domains (领域) ----
+
+export async function getAvailableDomains() {
+    const p = await loadProgress();
+    const custom = p.customDomains || [];
+    // Merge preset + custom, deduplicate
+    return [...new Set([...DEFAULT_DOMAINS, ...custom])];
+}
+
+export async function addCustomDomain(name) {
+    const p = await loadProgress();
+    if (!p.customDomains) p.customDomains = [];
+    const trimmed = name.trim();
+    if (!trimmed || DEFAULT_DOMAINS.includes(trimmed) || p.customDomains.includes(trimmed)) return;
+    p.customDomains.push(trimmed);
+    await saveProgress(p);
 }
