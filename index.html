@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="EnglishMaster — 记忆卡片式英语学习，看中文想英文" />
+  <title>EnglishMaster — 英语记忆卡片</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+</head>
+
+<body>
+  <div id="app">
+    <nav id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">🎓</span>
+          <span class="logo-text">EnglishMaster</span>
+        </div>
+      </div>
+      <ul class="nav-list">
+        <li><a href="#flashcards" class="nav-link active" data-page="flashcards"><span class="nav-icon">🃏</span><span
+              class="nav-label">记忆卡片</span></a></li>
+        <li><a href="#manage" class="nav-link" data-page="manage"><span class="nav-icon">📝</span><span
+              class="nav-label">管理词库</span></a></li>
+        <li><a href="#mistakes" class="nav-link" data-page="mistakes"><span class="nav-icon">📛</span><span
+              class="nav-label">错题集</span></a></li>
+        <li><a href="#dashboard" class="nav-link" data-page="dashboard"><span class="nav-icon">📊</span><span
+              class="nav-label">学习统计</span></a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <div class="streak-badge"><span class="streak-icon">🔥</span><span class="streak-text" id="streak-count">0
+            天连续</span></div>
+      </div>
+    </nav>
+    <nav id="mobile-tabs" class="mobile-tabs">
+      <a href="#flashcards" class="tab-link active" data-page="flashcards"><span class="tab-icon">🃏</span><span
+          class="tab-label">卡片</span></a>
+      <a href="#manage" class="tab-link" data-page="manage"><span class="tab-icon">📝</span><span
+          class="tab-label">词库</span></a>
+      <a href="#mistakes" class="tab-link" data-page="mistakes"><span class="tab-icon">📛</span><span
+          class="tab-label">错题</span></a>
+      <a href="#dashboard" class="tab-link" data-page="dashboard"><span class="tab-icon">📊</span><span
+          class="tab-label">统计</span></a>
+    </nav>
+    <main id="content" class="content"></main>
+  </div>
+  <script type="module" src="/src/app.js"></script>
+</body>
+
+</html>

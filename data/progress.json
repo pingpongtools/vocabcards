@@ -1,0 +1,141 @@
+{
+  "streak": 1,
+  "lastLoginDate": "2026-02-22",
+  "learnedWords": [
+    "f3fd9ecc-48b3-4b7e-9ae1-3556e3728776",
+    "62e86c32-33ea-4fe6-9317-d9297e2a195d",
+    "umlx2qjua1nxm",
+    "fb7bcfe8-1ff6-4dc8-a959-febc1c73dc21",
+    "f91bf2ff-5441-47c4-ae50-a327fefeeb48",
+    "6b2b98a9-3619-47b7-a7f9-bcd7c1dbf571"
+  ],
+  "flashcardProgress": {
+    "f3fd9ecc-48b3-4b7e-9ae1-3556e3728776": {
+      "level": 1,
+      "nextReview": 1771725964299
+    },
+    "62e86c32-33ea-4fe6-9317-d9297e2a195d": {
+      "level": 0,
+      "nextReview": 1771724738902
+    },
+    "9ef3e4f1-e4cd-4eac-933d-a84040fbb60c": {
+      "level": 0,
+      "nextReview": 1771722402333
+    },
+    "umlx2qjua1nxm": {
+      "level": 1,
+      "nextReview": 1771727659276
+    },
+    "9eddf201-b673-4151-b347-6e181beac29f": {
+      "level": 0,
+      "nextReview": 1771724519471
+    },
+    "fb7bcfe8-1ff6-4dc8-a959-febc1c73dc21": {
+      "level": 1,
+      "nextReview": 1771728121474
+    },
+    "0d22370c-37d1-4569-9641-6acf4ba87a52": {
+      "level": 0,
+      "nextReview": 1771724758685
+    },
+    "f91bf2ff-5441-47c4-ae50-a327fefeeb48": {
+      "level": 1,
+      "nextReview": 1771728565300
+    },
+    "bp1": {
+      "level": 0,
+      "nextReview": 1771724979892
+    },
+    "8edf84a1-afbb-4059-a741-895d052f5023": {
+      "level": 0,
+      "nextReview": 1771725154034
+    },
+    "6b2b98a9-3619-47b7-a7f9-bcd7c1dbf571": {
+      "level": 1,
+      "nextReview": 1771728756265
+    }
+  },
+  "dailyGoal": 10,
+  "todayWordsLearned": 6,
+  "todayDate": "2026-02-22",
+  "sessions": [
+    {
+      "date": "2026-02-22T01:06:52.988Z",
+      "total": 3,
+      "known": 2,
+      "unknown": 1
+    },
+    {
+      "date": "2026-02-22T01:42:02.475Z",
+      "total": 3,
+      "known": 1,
+      "unknown": 2
+    },
+    {
+      "date": "2026-02-22T01:45:29.158Z",
+      "total": 1,
+      "known": 0,
+      "unknown": 1
+    },
+    {
+      "date": "2026-02-22T01:45:42.535Z",
+      "total": 1,
+      "known": 0,
+      "unknown": 1
+    },
+    {
+      "date": "2026-02-22T01:49:47.790Z",
+      "total": 2,
+      "known": 1,
+      "unknown": 1,
+      "items": [
+        {
+          "id": "f91bf2ff-5441-47c4-ae50-a327fefeeb48",
+          "en": "on the same page",
+          "meaning": "意见一致；达成共识",
+          "correct": true
+        },
+        {
+          "id": "bp1",
+          "en": "good morning",
+          "meaning": "早上好",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "date": "2026-02-22T01:52:37.538Z",
+      "total": 2,
+      "known": 1,
+      "unknown": 1,
+      "items": [
+        {
+          "id": "8edf84a1-afbb-4059-a741-895d052f5023",
+          "en": "see you later",
+          "meaning": "回头见",
+          "correct": false
+        },
+        {
+          "id": "6b2b98a9-3619-47b7-a7f9-bcd7c1dbf571",
+          "en": "a blessing in disguise",
+          "meaning": "因祸得福；塞翁失马",
+          "correct": true
+        }
+      ]
+    }
+  ],
+  "mistakes": {
+    "0d22370c-37d1-4569-9641-6acf4ba87a52": {
+      "wrongCount": 1,
+      "lastWrong": "2026-02-22T01:45:58.690Z"
+    },
+    "bp1": {
+      "wrongCount": 1,
+      "lastWrong": "2026-02-22T01:49:39.898Z"
+    },
+    "8edf84a1-afbb-4059-a741-895d052f5023": {
+      "wrongCount": 1,
+      "lastWrong": "2026-02-22T01:52:34.040Z"
+    }
+  }
+}
